@@ -21,6 +21,7 @@ const createUser = async (req, res) => {
     // })
 
     // res.json('user yaradildi')
+    
     const user = await userModel.create({
       name,
       email: email.toLowerCase(),

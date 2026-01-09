@@ -6,9 +6,8 @@ const userControl = async (req, res, next) => {
 
     token = req.cookies.jwt
 
-    if (!token) {
-        res.json('token tapilmadi')
-    }
+    if (!token) return res.status(401).json({ message: 'Token tapilmadi' })
+
 
     try {
         const decoded = jwt.verify(token, process.env.JWT_SECRET)
