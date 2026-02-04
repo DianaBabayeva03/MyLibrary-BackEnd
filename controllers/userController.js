@@ -52,6 +52,7 @@ const loginUser = async (req, res) => {
         _id: user._id,
         name: user.name,
         email: user.email,
+        birthday: user.birthday
       });
     } else {
       res.status(401).json({ message: "email ve ya parol sehvdir" });

@@ -4,14 +4,14 @@ import cors from 'cors'
 import connectDB from './config/connectDB.js'
 import userRouter from './router/userRoutes.js'
 import cookieParser from 'cookie-parser'
+import bookRouter from './router/bookRoutes.js'
 
 const app = express()
 
 app.use(express.json())
-// app.use(cors('*'))
-// app.use(cors({ origin: '*' , credentials: true }))
+
 app.use(cors({
-  origin: 'http://localhost:3000', // frontend URL
+  origin: 'http://localhost:3000', // front URL
   credentials: true
 }));
 
@@ -21,9 +21,8 @@ app.use(cookieParser())
 
 const PORT = process.env.PORT
 
-// app.use('/readora/users', userRouter)
 app.use('/readora/users', userRouter)
-
+app.use('/readora/books', bookRouter)
 
 connectDB()
 
