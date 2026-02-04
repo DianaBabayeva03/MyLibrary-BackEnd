@@ -38,6 +38,10 @@ const bookSchema = mongoose.Schema(
       type: String,
       default: "https://upittpress.org/wp-content/themes/pittspress/images/no_cover_available.png",
     },
+    bookRating: {
+      type: Number,
+      default: 0, // sonradan elave etdiyim uchun evvelkilerde prblm yaranmasin deye 0 etmishem
+    },
     user: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "userModel",
