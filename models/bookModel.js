@@ -42,6 +42,18 @@ const bookSchema = mongoose.Schema(
       type: Number,
       default: 0, // sonradan elave etdiyim uchun evvelkilerde prblm yaranmasin deye 0 etmishem
     },
+    bookStatus: {
+      type: String,
+      default: "Oxuyacağam"
+    },
+    bookPageCount: {
+      type: Number,
+      default: 0,
+    },
+    readingPage: {
+      type:Number,
+      default: 0,
+    },
     user: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "userModel",

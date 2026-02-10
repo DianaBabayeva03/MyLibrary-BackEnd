@@ -2,7 +2,7 @@ import bookModel from "../models/bookModel.js";
 
 const createBook = async (req, res) => {
     try {
-        const {bookTitle, bookAuthor, bookGenre, bookYear, isbnCode, notes,bookRating, bookCover} = req.body;
+        const {bookTitle, bookAuthor, bookGenre, bookYear, isbnCode, notes,bookRating, bookStatus, bookCover, bookPageCount} = req.body;
 
         const newBook = await bookModel.create({
             bookTitle,
@@ -13,6 +13,9 @@ const createBook = async (req, res) => {
             notes,
             bookCover,
             bookRating,
+            bookStatus,
+            bookPageCount,
+            readingPage:0,
             user: req.user._id,
         });
 
@@ -34,6 +37,22 @@ const getUserBooks = async (req, res) => {
     }
 }
 
+const getBookDetails = async (req, res) => {
+    try {
+        const {id} = req.params;
+        const book = await bookModel.findOne({
+            _id:id,
+            user: req.user.id,
+        });
+        if(!book) {
+            return res.status(404).json({message: "Book not found"});
+        }
+        res.status(200).json({bookdetail: book});
+    } catch (err) {
+        res.status(500).json({message: err.message});
+    }
+}
+
 const deleteBook = async (req, res) => {
   try {
     const { id } = req.params;
@@ -47,4 +66,80 @@ const deleteBook = async (req, res) => {
     }
 };
 
-export {createBook, getUserBooks, deleteBook};
+// const updateBookStatus = async (req, res) => {
+//   try {
+//     const { id } = req.params;
+//     const { bookStatus } = req.body;
+
+//     const updatedBook = await bookModel.findOneAndUpdate(
+//       { _id: id, user: req.user._id },
+//       { bookStatus },
+//       { new: true }
+//     );
+
+//     if (!updatedBook) return res.status(404).json({ message: "Book not found" });
+
+//     res.status(200).json({ bookdetail: updatedBook });
+//   } catch (err) {
+//     res.status(500).json({ message: err.message });
+//   }
+// };
+
+const updateBookStatus = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { bookStatus } = req.body;
+
+    const book = await bookModel.findOne({ _id: id, user: req.user._id });
+    if (!book) {
+      return res.status(404).json({ message: "Book not found" });
+    }
+
+    book.bookStatus = bookStatus;
+
+    if (bookStatus === "read") {
+      book.readingPage = book.bookPageCount; // FULL
+    }
+
+    if (bookStatus === "reading" || bookStatus === "willRead") {
+      book.readingPage = 0; // YENİDƏN BAŞLA
+    }
+
+    await book.save();
+
+    res.status(200).json({ bookdetail: book });
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+};
+
+
+const updateProgress = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { readingPage } = req.body;
+
+    const book = await bookModel.findOne({ _id: id, user: req.user._id });
+    if (!book) {
+      return res.status(404).json({ message: "Book not found" });
+    }
+
+    if (readingPage < 0 || readingPage > book.bookPageCount) {
+      return res.status(400).json({
+        message: "Oxunan səhifə sayı düzgün deyil",
+      });
+    }
+
+    book.readingPage = readingPage;
+    await book.save();
+
+    res.status(200).json({
+      message: "Reading progress updated",
+      readingPage: book.readingPage,
+    });
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+};
+
+export {createBook, getUserBooks, getBookDetails, deleteBook, updateBookStatus, updateProgress};
