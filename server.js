@@ -5,10 +5,14 @@ import connectDB from './config/connectDB.js'
 import userRouter from './router/userRoutes.js'
 import cookieParser from 'cookie-parser'
 import bookRouter from './router/bookRoutes.js'
+import path from "path"
 
 const app = express()
 
 app.use(express.json())
+
+const __dirname = path.resolve();
+app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
 app.use(cors({
   origin: 'http://localhost:3000', // front URL

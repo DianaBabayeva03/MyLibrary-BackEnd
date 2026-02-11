@@ -1,8 +1,40 @@
 import bookModel from "../models/bookModel.js";
 
+// const createBook = async (req, res) => {
+//     try {
+//         const {bookTitle, bookAuthor, bookGenre, bookYear, isbnCode, notes,bookRating, bookStatus, bookCover, bookPageCount} = req.body;
+
+//         const newBook = await bookModel.create({
+//             bookTitle,
+//             bookAuthor,
+//             bookGenre,
+//             bookYear,
+//             isbnCode,
+//             notes,
+//             bookCover,
+//             bookRating,
+//             bookStatus,
+//             bookPageCount,
+//             readingPage:0,
+//             user: req.user._id,
+//         });
+
+//         res.status(201).json(newBook);
+//     } catch (err) {
+//         console.log(err);
+//         res.status(500).json({message:"Kitab yaradilarken xeta bash vermishdir:", error: err.message});
+//     }
+// }
 const createBook = async (req, res) => {
     try {
-        const {bookTitle, bookAuthor, bookGenre, bookYear, isbnCode, notes,bookRating, bookStatus, bookCover, bookPageCount} = req.body;
+        const { bookTitle, bookAuthor, bookGenre, bookYear, isbnCode, notes, bookRating, bookStatus, bookPageCount } = req.body;
+
+        // Multer faylı alır
+        // const bookCover = req.file ? req.file.filename : "https://upittpress.org/wp-content/themes/pittspress/images/no_cover_available.png";
+
+        const bookCover = req.file 
+      ? `/uploads/${req.file.filename}`  // serverdəki path
+      : "https://upittpress.org/wp-content/themes/pittspress/images/no_cover_available.png";
 
         const newBook = await bookModel.create({
             bookTitle,
@@ -15,16 +47,17 @@ const createBook = async (req, res) => {
             bookRating,
             bookStatus,
             bookPageCount,
-            readingPage:0,
+            readingPage: 0,
             user: req.user._id,
         });
 
         res.status(201).json(newBook);
     } catch (err) {
         console.log(err);
-        res.status(500).json({message:"Kitab yaradilarken xeta bash vermishdir:", error: err.message});
+        res.status(500).json({ message: "Kitab yaradilarken xeta bash vermishdir:", error: err.message });
     }
-}
+};
+
 
 const getUserBooks = async (req, res) => {
     try {
@@ -66,25 +99,6 @@ const deleteBook = async (req, res) => {
     }
 };
 
-// const updateBookStatus = async (req, res) => {
-//   try {
-//     const { id } = req.params;
-//     const { bookStatus } = req.body;
-
-//     const updatedBook = await bookModel.findOneAndUpdate(
-//       { _id: id, user: req.user._id },
-//       { bookStatus },
-//       { new: true }
-//     );
-
-//     if (!updatedBook) return res.status(404).json({ message: "Book not found" });
-
-//     res.status(200).json({ bookdetail: updatedBook });
-//   } catch (err) {
-//     res.status(500).json({ message: err.message });
-//   }
-// };
-
 const updateBookStatus = async (req, res) => {
   try {
     const { id } = req.params;
@@ -98,11 +112,11 @@ const updateBookStatus = async (req, res) => {
     book.bookStatus = bookStatus;
 
     if (bookStatus === "read") {
-      book.readingPage = book.bookPageCount; // FULL
+      book.readingPage = book.bookPageCount;
     }
 
     if (bookStatus === "reading" || bookStatus === "willRead") {
-      book.readingPage = 0; // YENİDƏN BAŞLA
+      book.readingPage = 0;
     }
 
     await book.save();

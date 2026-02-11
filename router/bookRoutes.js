@@ -1,10 +1,27 @@
 import express from 'express'
 import authMiddleware from '../middleware/authMiddleware.js'
 import {createBook, deleteBook, getBookDetails, getUserBooks, updateBookStatus, updateProgress} from '../controllers/bookController.js'
+import multer from "multer"
+import path from "path"
 
 const router = express.Router()
 
-router.route('/newBook').post(authMiddleware, createBook)
+// ================= MULTER CONFIG =================
+const storage = multer.diskStorage({
+  destination: function (req, file, cb) {
+    cb(null, "uploads/"); // serverdə uploads qovluğuna düşəcək
+  },
+  filename: function (req, file, cb) {
+    const ext = path.extname(file.originalname);
+    cb(null, Date.now() + ext); // unikal ad
+  },
+});
+
+const upload = multer({ storage });
+// ==================================================
+
+// router.route('/newBook').post(authMiddleware, createBook)
+router.route('/newBook').post(authMiddleware, upload.single("bookCover"), createBook);
 
 router.route('/getUserBooks').get(authMiddleware, getUserBooks)
 router.route('/getBookDetails/:id').get(authMiddleware, getBookDetails)
