@@ -9,7 +9,7 @@ const router = express.Router()
 // ================= MULTER CONFIG =================
 const storage = multer.diskStorage({
   destination: function (req, file, cb) {
-    cb(null, "uploads/"); // serverdə uploads qovluğuna düşəcək
+    cb(null, "uploads/"); // serverde uploads qovluğuna dushecek
   },
   filename: function (req, file, cb) {
     const ext = path.extname(file.originalname);
