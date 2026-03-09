@@ -25,7 +25,7 @@ const createQuote = async (req, res) => {
 
 const getAllQuotes = async (req, res) => {
   try {
-    const quotes = await quoteModel.find().sort({ createdAt: -1 })
+    const quotes = await quoteModel.find({createdBy: req.user._id}).sort({ createdAt: -1 })
     .populate({
         path: "book",
         select: "bookTitle bookCover bookAuthor",
@@ -45,7 +45,11 @@ const getAllQuotes = async (req, res) => {
 const deleteQuote = async (req, res) => {
   try {
     const {id} = req.params;
-    await quoteModel.findByIdAndDelete(id);
+    await quoteModel.findByIdAndDelete({
+      _id: id,
+      createdBy: req.user._id
+
+    });
 
     res.status(200).json({ message:"quotes silindi"});
   } catch (error) {
