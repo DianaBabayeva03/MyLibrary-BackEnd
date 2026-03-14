@@ -17,7 +17,7 @@ app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 app.use(cors({
   origin: [
     "http://localhost:3000", // local development üçün
-    "https://my-library-next-hy11ojzzr-dianababayeva03s-projects.vercel.app", // deployed frontend
+    process.env.FRONTEND_URL, // deployed frontend
   ],
   credentials: true
 }));
