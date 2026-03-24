@@ -15,14 +15,12 @@ const __dirname = path.resolve();
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
 app.use(cors({
-  // origin: [
-  //   "http://localhost:3000", // local development üçün
-  //   process.env.FRONTEND_URL, // deployed frontend
-  // ],
-  origin: true,
+  origin: [
+    "http://localhost:3000", // local development üçün
+    process.env.FRONTEND_URL, // deployed frontend
+  ],
   credentials: true
 }));
-
 
 app.use(express.urlencoded({extended:true}))
 app.use(cookieParser())
