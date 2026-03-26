@@ -117,7 +117,11 @@ const updateProfile = async (req, res) => {
     user.name = name || user.name;
     user.email = email || user.email;
     user.birthday = birthday || user.birthday;
-    user.avatar = avatar || user.avatar;
+    // user.avatar = avatar || user.avatar;
+
+    if (req.file) {
+      user.avatar = `/uploads/${req.file.filename}`;
+    }
 
     await user.save();
 

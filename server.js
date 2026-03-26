@@ -7,6 +7,7 @@ import cookieParser from 'cookie-parser'
 import bookRouter from './router/bookRoutes.js'
 import path from "path"
 import quoteRouter from './router/quoteRoutes.js'
+import authorRoutes from "./router/authorRoutes.js";
 const app = express()
 
 app.use(express.json())
@@ -32,6 +33,7 @@ const PORT = process.env.PORT
 app.use('/readora/users', userRouter)
 app.use('/readora/books', bookRouter)
 app.use('/readora/quotes', quoteRouter)
+app.use("/readora/authors", authorRoutes);
 
 connectDB()
 
