@@ -119,10 +119,12 @@ const updateProfile = async (req, res) => {
     user.birthday = birthday || user.birthday;
     // user.avatar = avatar || user.avatar;
 
+    // if (req.file) {
+    //   user.avatar = `/uploads/${req.file.filename}`;
+    // }
     if (req.file) {
-      user.avatar = `/uploads/${req.file.filename}`;
+      user.avatar = req.file.path;
     }
-
     await user.save();
 
     res.status(200).json({ message: "Profil yeniləndi", user });

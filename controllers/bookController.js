@@ -1,63 +1,48 @@
 import bookModel from "../models/bookModel.js";
 
-// const createBook = async (req, res) => {
-//     try {
-//         const {bookTitle, bookAuthor, bookGenre, bookYear, isbnCode, notes,bookRating, bookStatus, bookCover, bookPageCount} = req.body;
-
-//         const newBook = await bookModel.create({
-//             bookTitle,
-//             bookAuthor,
-//             bookGenre,
-//             bookYear,
-//             isbnCode,
-//             notes,
-//             bookCover,
-//             bookRating,
-//             bookStatus,
-//             bookPageCount,
-//             readingPage:0,
-//             user: req.user._id,
-//         });
-
-//         res.status(201).json(newBook);
-//     } catch (err) {
-//         console.log(err);
-//         res.status(500).json({message:"Kitab yaradilarken xeta bash vermishdir:", error: err.message});
-//     }
-// }
 const createBook = async (req, res) => {
-    try {
-        const { bookTitle, bookAuthor, bookGenre, bookYear, isbnCode, notes, bookRating, bookStatus, bookPageCount } = req.body;
+  try {
+    const {
+      bookTitle,
+      bookAuthor,
+      bookGenre,
+      bookYear,
+      isbnCode,
+      notes,
+      bookRating,
+      bookStatus,
+      bookPageCount
+    } = req.body;
 
-        // Multer faylı alır
-        // const bookCover = req.file ? req.file.filename : "https://upittpress.org/wp-content/themes/pittspress/images/no_cover_available.png";
-
-        const bookCover = req.file 
-      ? `/uploads/${req.file.filename}`  // serverdəki path
+    const bookCover = req.file
+      ? req.file.path
       : "https://upittpress.org/wp-content/themes/pittspress/images/no_cover_available.png";
 
-        const newBook = await bookModel.create({
-            bookTitle,
-            bookAuthor,
-            bookGenre,
-            bookYear,
-            isbnCode,
-            notes,
-            bookCover,
-            bookRating,
-            bookStatus,
-            bookPageCount,
-            readingPage: 0,
-            user: req.user._id,
-        });
+    const newBook = await bookModel.create({
+      bookTitle,
+      bookAuthor,
+      bookGenre,
+      bookYear,
+      isbnCode,
+      notes,
+      bookCover,
+      bookRating,
+      bookStatus,
+      bookPageCount,
+      readingPage: 0,
+      user: req.user._id,
+    });
 
-        res.status(201).json(newBook);
-    } catch (err) {
-        console.log(err);
-        res.status(500).json({ message: "Kitab yaradilarken xeta bash vermishdir:", error: err.message });
-    }
+    res.status(201).json(newBook);
+    console.log(req.file);
+  } catch (err) {
+    console.log(err);
+    res.status(500).json({
+      message: "Kitab yaradilarken xeta bash vermishdir:",
+      error: err.message
+    });
+  }
 };
-
 
 const getUserBooks = async (req, res) => {
     try {
